@@ -2,6 +2,8 @@
 
 North Atlantic right whales used Grand Manan Basin, in the Bay of Fundy, as a late-summer feeding ground for decades. Their use of it fell sharply from 2010, and they have been nearly absent since 2017. This repository asks whether the year-to-year variation in right whale use of the basin in August–September follows **upstream supply** of their prey, the copepod *Calanus finmarchicus*, carried in from the Scotian Shelf in spring, or **local conditions** in the basin (temperature, local prey biomass, and how well the basin retains what arrives).
 
+**Project page:** [sea-scope.github.io/gmb-narw-foraging](https://sea-scope.github.io/gmb-narw-foraging/): the study with its figures, as presented at the North Atlantic Right Whale Consortium Annual Meeting 2026.
+
 ## What it found
 
 - **Spring surface transport from the Scotian Shelf** (Western Scotian Shelf and Browns Bank) is the one predictor class that consistently goes with whale use (1987–2016).
@@ -14,6 +16,7 @@ The plain-language reading is in [`docs/findings.md`](docs/findings.md).
 
 | Document | Contents |
 |---|---|
+| [Project page](https://sea-scope.github.io/gmb-narw-foraging/) | the study with its figures, in the order of the 2026 NARWC talk |
 | [`docs/findings.md`](docs/findings.md) | what the analysis says, for readers who do not need the statistics |
 | [`docs/methods.md`](docs/methods.md) | data, indicators, design and model, with the reason for each choice |
 | [`docs/results.md`](docs/results.md) | every result, step by step, with the checks |
@@ -28,6 +31,8 @@ The plain-language reading is in [`docs/findings.md`](docs/findings.md).
 | `R/` | the pipeline: `00_settings.R` (run settings) and steps `01`–`12` |
 | `inputs/` | public inputs copied from the data-products and particle-tracking repos; [`inputs/MANIFEST.md`](inputs/MANIFEST.md) gives the source and commit of each |
 | `docs/` | findings, methods, results |
+| `plots/narw/` | figures written by the pipeline |
+| `index.html`, `site/img/` | the project page and its figures (served by GitHub Pages) |
 
 ## Data terms
 
