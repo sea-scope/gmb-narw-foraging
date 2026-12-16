@@ -20,13 +20,21 @@ Open `gmb-narw-foraging.Rproj`, then `source("run_narw.R")`. Each step reads the
 | 11 | `11_perbin_checks.R` | additions to the 2-week analysis (sensitivity): WSS accumulation on its own, drop-year refits, residual autocorrelation | `11_perbin_*` |
 | 12 | `12_diagnostics.R` | checks on the annual models that 08 selects: drop-year refits, residual autocorrelation, an AR(1)-corrected fit, concurvity, basis size | `12_*` |
 
-Outputs (none are in the repo; they carry SPUE):
+Outputs:
 
-- prepared data: `data/narw/prepared/`
-- tables: `summaries/narw/`
-- figures: `plots/narw/`
+- prepared data: `data/narw/prepared/` (not in the repo; carries SPUE)
+- tables: `summaries/narw/` (not in the repo; carries SPUE)
+- figures: `plots/narw/` (in the repo, shared with NARWC's permission)
 
 Table and figure names start with the step that wrote them.
+
+## Standalone scripts
+
+Not run by `run_narw.R`.
+
+| Script | Does | Writes |
+|---|---|---|
+| `map_study_area.R` | study-area map for the project page: bathymetry, the Grand Manan Basin box and feature labels (marmap; internet on first run) | `site/img/map_gulf_of_maine.png` |
 
 ## Settings
 
