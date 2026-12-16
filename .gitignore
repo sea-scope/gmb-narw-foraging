@@ -1,0 +1,25 @@
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Right whale SPUE data and the tables derived from it (North Atlantic Right
+# Whale Consortium data terms). Never committed. The raw SPUE files live outside
+# the repo (settings.R); the pipeline writes its prepared tables and summaries
+# to these folders. Figures (plots/) are committed: NARWC gave permission to
+# share them.
+/data/
+/summaries/
+SPUE*.csv
+spue*.csv
+
+# Old figure versions kept locally
+plots/**/archive/
+
+# Local working notes, kept out of the repo
+/_archive/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
