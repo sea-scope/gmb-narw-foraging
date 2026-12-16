@@ -49,7 +49,7 @@ All in `00_settings.R`.
 
 | File | From |
 |---|---|
-| `SPUE_Aug2Sep_GMB150.csv` (+ 3 alternatives, `SPUE_2wk.csv`) | computed by D. Pendleton (New England Aquarium) from North Atlantic Right Whale Consortium data, with a README on provenance and polygons. Not in the repo: in the data folder (`settings.R`, `SPUE_RAW_DIR`) |
+| `SPUE_Aug2Sep_GMB150.csv` (+ 3 alternatives, `SPUE_2wk.csv`) | computed by D. Pendleton (NOAA Northeast Fisheries Science Center) from North Atlantic Right Whale Consortium data, with a README on provenance and polygons. Not in the repo: in the data folder (`settings.R`, `SPUE_RAW_DIR`) |
 | `inputs/particle_tracking/combined_PT_data.csv` | backward particle tracking (connectivity); `gom-particle-tracking` |
 | `inputs/particle_tracking/PT_retention_trailing28_GMB_superD_Jul.csv` | retention per SPUE day, both eras; built by `r/retention/GMB_retention_trailing28.R` in `gom-particle-tracking` |
 | `inputs/particle_tracking/PT_retention_GMB_superD_Forward_Jul.csv`, `PT_retention_GMB_gom4_superD_Forward_Jul.csv` | the release-level forward runs (GoM3, GoM4); quality checks and the record |

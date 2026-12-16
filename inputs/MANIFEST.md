@@ -28,4 +28,4 @@ The right whale SPUE files are not here: they are NARWC data, kept outside the r
 
 | File | Data folder path | Read by | Why not public |
 |---|---|---|---|
-| SPUE files (`SPUE_Aug2Sep_GMB150.csv`, 3 alternatives, `SPUE_2wk.csv`, README), computed by D. Pendleton (New England Aquarium) | `narw_spue/` | `R/01_load_spue.R` | NARWC data-sharing terms |
+| SPUE files (`SPUE_Aug2Sep_GMB150.csv`, 3 alternatives, `SPUE_2wk.csv`, README), computed by D. Pendleton (NOAA Northeast Fisheries Science Center) | `narw_spue/` | `R/01_load_spue.R` | NARWC data-sharing terms |

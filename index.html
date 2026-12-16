@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advective supply, retention and right whale foraging habitat in Grand Manan Basin</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+    line-height: 1.6;
+  }
+  header {
+    background: #1d3a52;
+    color: #fff;
+    padding: 2.5rem 1rem 2rem;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 1rem; }
+  header .wrap { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  header .text { flex: 1 1 480px; }
+  header h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.6rem; }
+  header .authors { font-size: 0.98rem; color: rgba(255,255,255,0.88); }
+  header .venue { font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem; }
+  header .art { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+  header .art img.whale { width: 240px; max-width: 60vw; }
+  header .art img.calanus { width: 170px; max-width: 45vw; }
+  nav.toc {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav.toc .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.4rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: #345;
+    text-decoration: none;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+  }
+  nav.toc a:hover { background: #eef2f5; }
+  main { padding: 1.5rem 0 3rem; }
+  section {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.4rem;
+  }
+  h2 { font-size: 1.35rem; color: #1d3a52; margin-bottom: 0.8rem; }
+  h3 { font-size: 1.05rem; color: #1d3a52; margin: 1.3rem 0 0.5rem; }
+  p { margin-bottom: 0.8rem; }
+  ul { margin: 0 0 0.9rem 1.3rem; }
+  li { margin-bottom: 0.3rem; }
+  a { color: #1f6fb2; }
+  figure { margin: 1.1rem 0 1.2rem; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid #eee; border-radius: 4px; background: #fff; }
+  figcaption { font-size: 0.88rem; color: #555; margin-top: 0.45rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  .pair figure { margin: 0; }
+  @media (max-width: 700px) { .pair { grid-template-columns: 1fr; } }
+  .narrow img { max-width: 560px; margin: 0 auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 0.4rem 0 1rem; }
+  th, td { border-bottom: 1px solid #e4e4e4; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  th { background: #f3f6f8; }
+  .link-box {
+    background: #eef4f9;
+    border-left: 4px solid #1f6fb2;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.92rem;
+    margin: 0.6rem 0 1rem;
+  }
+  .key {
+    background: #f7f7f2;
+    border-left: 4px solid #c8a52e;
+    padding: 0.7rem 1rem;
+    margin: 0.8rem 0 1rem;
+  }
+  .key p:last-child, .key ul:last-child { margin-bottom: 0; }
+  code { font-size: 0.88em; background: #f2f2f2; padding: 0.05rem 0.3rem; border-radius: 3px; }
+  footer { font-size: 0.88rem; color: #555; padding: 0 0 3rem; }
+  footer p { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="text">
+      <h1>Advective supply and retention of <em>Calanus finmarchicus</em> as drivers of North Atlantic right whale foraging habitat in Grand Manan Basin</h1>
+      <div class="authors">Cameron Thompson, Danielle Cholewiak, Amy Knowlton, Chris Orphanides, Jeffrey Runge, Daniel Pendleton, Harvey Walsh, Rubao Ji</div>
+      <div class="venue">Presented at the North Atlantic Right Whale Consortium Annual Meeting, November 17, 2026</div>
+    </div>
+    <div class="art">
+      <img class="whale" src="site/img/right_whale_noaa.png" alt="North Atlantic right whale illustration (NOAA Fisheries)">
+      <img class="calanus" src="site/img/calanus_finmarchicus.png" alt="Calanus finmarchicus">
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#basin">Grand Manan Basin</a>
+    <a href="#calanus">Calanus variability</a>
+    <a href="#transport">Particle tracking</a>
+    <a href="#connectivity">Connectivity</a>
+    <a href="#retention">Retention</a>
+    <a href="#prey">Prey and environment</a>
+    <a href="#setup">Model set-up</a>
+    <a href="#comparison">Model comparison</a>
+    <a href="#supply">Whale use and supply</a>
+    <a href="#interpretation">Interpretation</a>
+    <a href="#more">Code and documents</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ============================================================ -->
+<section id="basin">
+  <h2>Right whale use of Grand Manan Basin</h2>
+  <p>Grand Manan Basin (GMB), in the lower Bay of Fundy, was one of the most reliable late-summer foraging grounds for North Atlantic right whales for decades. Use was high through the 1990s and 2000s, fell sharply from 2010, and has been close to zero since 2017. The decline has been tied to changes in the whales' primary prey, the copepod <em>Calanus finmarchicus</em>.</p>
+  <p>This project asks what makes GMB suitable foraging habitat in a given year, with a focus on the <em>Calanus</em> supply: does year-to-year variation in whale use follow the supply of <em>Calanus</em> carried into the basin from upstream, or local conditions in the basin itself?</p>
+
+  <figure>
+    <img src="site/img/map_gulf_of_maine.png" alt="Bathymetric map of the Gulf of Maine and Scotian Shelf">
+    <figcaption>The Gulf of Maine, Bay of Fundy and Scotian Shelf. Grand Manan Basin is the deep basin at the mouth of the Bay of Fundy.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="site/img/spue_by_fortnight.png" alt="Right whale sightings per unit effort in Grand Manan Basin by 2-week bin and year">
+    <figcaption>Right whale sightings per unit effort (SPUE) in Grand Manan Basin, by 2-week bin (July–October) and year, 1987–2020. Hatched cells had no survey effort. SPUE is computed from North Atlantic Right Whale Consortium survey data; the analysis uses August–September.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ -->
+<section id="calanus">
+  <h2>What controls <em>Calanus</em> population variability?</h2>
+  <p>A <em>Calanus</em> population in a basin is set by internal dynamics and by exchange with surrounding waters (Ji et al. 2021).</p>
+  <ul>
+    <li><strong>Bottom-up and top-down.</strong> Food supply drives development and fecundity; predators drive mortality. All three rates depend on temperature, and they change with life stage, including the move from active feeding at the surface to diapause at depth.</li>
+    <li><strong>Side to side.</strong> Advection carries animals into and out of an area. The exchange is strongly depth-dependent, because surface and deep currents differ.</li>
+  </ul>
+  <p>This study examines these drivers in the context of whale foraging, with a focus on advection.</p>
+
+  <div class="pair">
+    <figure>
+      <img src="site/img/ji2021_population_dynamics.png" alt="Internal population dynamics: food, temperature, development, fecundity, mortality and predator timing">
+      <figcaption>Internal population dynamics: bottom-up (food), top-down (mortality) and the role of temperature. From Ji et al. (2021).</figcaption>
+    </figure>
+    <figure>
+      <img src="site/img/ji2021_exchange.png" alt="External exchange: surface and deep inflow and outflow around the Calanus life cycle">
+      <figcaption>External exchange: surface and deep inflow and outflow around the life cycle and diapause. From Ji et al. (2021).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="transport">
+  <h2>Circulation model and particle tracking</h2>
+  <p>Transport was simulated with particle tracking (FISCM, G. Cowles) on FVCOM, a high-resolution hydrodynamic model of the Gulf of Maine (C. Chen). Simulated <em>Calanus</em> particles are released at set locations and depths and tracked forward or backward in time. The results are binned into depth- and survey-based regions to quantify:</p>
+  <ul>
+    <li><strong>connectivity</strong>: where the water arriving in GMB came from (backward tracking from GMB), and</li>
+    <li><strong>retention</strong>: how much of what is in GMB stays there (forward tracking from GMB).</li>
+  </ul>
+
+  <div class="pair">
+    <figure>
+      <img src="site/img/fvcom_mesh_gmb.png" alt="FVCOM mesh with the GMB 200 m domain and 150 m polygon">
+      <figcaption>FVCOM mesh around GMB. Green: the GMB release domain (200 m isobath). Red: the 150 m polygon used for SPUE and every basin-scale term.</figcaption>
+    </figure>
+    <figure>
+      <img src="site/img/regions_backward_tracks.png" alt="Source regions with backward particle tracks from GMB">
+      <figcaption>Source regions, with the positions of particles tracked backward from GMB 10–60 days after release.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Two pathways into the basin</h3>
+  <p><em>Calanus</em> are thought to accumulate in GMB by two routes:</p>
+  <ul>
+    <li><strong>Scotian Shelf production and transport.</strong> Production on the Scotian Shelf supports an active surface population that grows, develops and is carried into the Bay of Fundy, where it enters diapause and accumulates. Followed by backward releases at 15 m.</li>
+    <li><strong>Deep funnelling.</strong> Copepods already in diapause in Jordan Basin and other deep areas of the Gulf of Maine are carried to GMB at depth. Followed by backward releases at diapause depth.</li>
+  </ul>
+
+  <h3>Two model eras</h3>
+  <p>The particle tracking uses two FVCOM versions: GoM3 (1987–2016) and GoM4 (2016–2022). Both simulate 2016, and their connectivity for that year differs in level and in day-to-day pattern, so values from the two eras are not mixed. Models are fitted on GoM3 years and then projected onto 2017–2020.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="connectivity">
+  <h2>Quantifying connectivity</h2>
+  <p>Connectivity is the share of particles arriving in GMB that were in a given source region a set number of days earlier. Across the release experiments two features stand out:</p>
+  <ul>
+    <li><strong>Interannual variability.</strong> Connectivity from any one source swings substantially from year to year.</li>
+    <li><strong>Depth dependence.</strong> Surface and diapause-depth particles reach GMB from different places. Surface water comes mainly from the Western Scotian Shelf and Browns Bank; deep water from the eastern Gulf of Maine and the Bay of Fundy.</li>
+  </ul>
+
+  <figure>
+    <img src="site/img/connectivity_by_year.png" alt="Connectivity from each source region to GMB by year">
+    <figcaption>Share of particles from each region, by year: backward releases from GMB at 15 m. Darker = larger share. The Western Scotian Shelf dominates in most years.</figcaption>
+  </figure>
+
+  <figure class="narrow">
+    <img src="site/img/connectivity_by_experiment.png" alt="Share of particles in each region by release experiment and days after release">
+    <figcaption>Share of particles in each region (rows) 10–60 days after release (columns), for each release experiment (site, depth, forward or backward). <code>GMB_15_Back</code> and <code>GMB_D_Back</code> are the backward releases from GMB at 15 m and at depth.</figcaption>
+  </figure>
+
+  <p>For the habitat models, connectivity is computed for each source over the spring release days that match its pathway, and averaged to one value per year. The drift duration for each source is its prime drift duration: the one with the greatest connectivity to GMB.</p>
+  <table>
+    <tr><th>Source</th><th>Layer</th><th>Release days at GMB</th><th>Drift duration</th></tr>
+    <tr><td>Western Scotian Shelf</td><td>surface (15 m)</td><td>April–May</td><td>20 days</td></tr>
+    <tr><td>Browns Bank</td><td>surface (15 m)</td><td>May</td><td>50 days (GoM3) / 40 days (GoM4)</td></tr>
+    <tr><td>Jordan Basin</td><td>deep</td><td>June–July</td><td>30 days</td></tr>
+  </table>
+  <p>Supply is lagged to the spring because <em>Calanus</em> delivered in spring is the stock whales feed on in late summer.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="retention">
+  <h2>Quantifying retention</h2>
+  <p>Particles were released daily inside the deep part of GMB, held 1 m above the bottom like diapausing <em>Calanus</em>, and tracked forward. Retention is high overall: most particles are still in the basin weeks later.</p>
+  <p>The habitat models use the share of particles inside the 150 m polygon 28 days after release, matched to each survey day and averaged over August–September. Particles that leave and return count as retained.</p>
+
+  <div class="pair">
+    <figure>
+      <img src="site/img/retention_curves.png" alt="Share of particles remaining in the basin over 60 days after release">
+      <figcaption>Share of particles in the basin by days since release. Each line is one year's mean over its releases. Dashed line: day 28.</figcaption>
+    </figure>
+    <figure>
+      <img src="site/img/retention_by_year.png" alt="Proportion in the basin 28 days after release, by year">
+      <figcaption>Retention by year: proportion in the basin 28 days after release, mean of August–September.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="prey">
+  <h2>Prey and environmental indicators</h2>
+  <p>Alongside connectivity and retention, the other indicators thought to predict habitat suitability were compiled at the scale of the same regions: in GMB, and in each source region.</p>
+
+  <h3><em>Calanus</em> biomass (DFO prediction layer)</h3>
+  <p>Modelled <em>C. finmarchicus</em> CIV–CVI biomass from the DFO species distribution model developed by S. Plourde (Plourde et al. 2024), fitted to DFO AZMP and NOAA EcoMon survey data with GLORYS environmental inputs. Available 1999–2024, averaged over each source region and over GMB (below 80 m).</p>
+  <div class="link-box">Biomass for every region and year: <a href="https://sea-scope.github.io/gom-plankton-data-products/spm_biomass/cinar.html"><em>Calanus</em> biomass, CINAR regions</a></div>
+
+  <h3>Continuous Plankton Recorder (CPR)</h3>
+  <p>The Gulf of Maine CPR transect: 1,179 tows from 1961 to 2024, compiled by NERACOOS and GMRI. This analysis uses the Western Scotian Shelf tows and two series:</p>
+  <ul>
+    <li><em>C. finmarchicus</em> CV–CVI abundance, and</li>
+    <li>a zooplankton community energy index (ZCEI): the 30 most frequently occurring taxa weighted by energetic content, prepared by J. Pinti.</li>
+  </ul>
+  <p>Tows are irregular, and the catch depends on time of day because of diel vertical migration. Each series is therefore fitted with a GAM (year + seasonal cycle + day/night), and one value per year, read at night, is used.</p>
+  <figure class="narrow">
+    <img src="site/img/cpr_wss_index.png" alt="CPR annual index of C. finmarchicus and zooplankton energy on the Western Scotian Shelf">
+    <figcaption>Western Scotian Shelf CPR annual index, with 95% intervals: <em>C. finmarchicus</em> CV–CVI (top) and zooplankton energy (bottom).</figcaption>
+  </figure>
+
+  <h3>Satellite SST and chlorophyll</h3>
+  <ul>
+    <li><strong>SST:</strong> NOAA OISST v2.1, daily, 0.25°, from 1982.</li>
+    <li><strong>Chlorophyll:</strong> ESA OC-CCI v6, 8-day, ~4 km, from 1998.</li>
+  </ul>
+  <p>Both are averaged over GMB and over each source region. SST is used at GMB only: the DFO biomass model is itself driven by temperature, so upstream SST would duplicate upstream biomass.</p>
+  <div class="link-box">SST and chlorophyll for every region and year: <a href="https://sea-scope.github.io/gom-plankton-data-products/satellite/cinar.html">Satellite indicators, CINAR regions</a></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="setup">
+  <h2>Foraging habitat model set-up</h2>
+  <p><strong>Response:</strong> right whale SPUE in GMB (150 m polygon), August–September, one value per year.</p>
+  <p><strong>Predictors:</strong> 18 indicators, each one value per year.</p>
+  <ul>
+    <li><strong>Local:</strong> SST, <em>Calanus</em> biomass and retention in GMB.</li>
+    <li><strong>Upstream:</strong> connectivity, <em>Calanus</em> biomass and chlorophyll for the Western Scotian Shelf, Browns Bank and Jordan Basin; the two CPR series.</li>
+    <li><strong>Accumulation:</strong> upstream biomass × connectivity, the biomass actually delivered, for each source; and the same with the CPR series for the Western Scotian Shelf.</li>
+  </ul>
+
+  <figure>
+    <img src="site/img/data_availability.png" alt="Years covered by each dataset">
+    <figcaption>Years covered by each dataset. Open circles: GoM4-era particle tracking, not used in the model fits. All 18 indicators through time: <a href="plots/narw/06_annual_series.png">annual series</a>.</figcaption>
+  </figure>
+
+  <h3>Considerations</h3>
+  <ul>
+    <li><strong>Time scale.</strong> Supply indicators have one value per year. Fitting them against 2-week SPUE would count each year five times (pseudoreplication), so the main analysis is annual. A 2-week analysis with a year random effect is run as well.</li>
+    <li><strong>Collinearity.</strong> Rules fixed before fitting limit which indicators can appear together: for example, accumulation never appears with the connectivity or biomass it is built from, and at most one upstream biomass series is used.</li>
+    <li><strong>Short, non-overlapping records.</strong> Some records are long, but the window where they all overlap is short, and the particle tracking comes from two model eras.</li>
+  </ul>
+
+  <h3>Analysis</h3>
+  <p>Each model is a Tweedie GAM of SPUE with up to three smooth terms, which can bend (a threshold or a plateau) or stay straight. Models are compared by AICc over two windows:</p>
+  <ul>
+    <li><strong>1999–2016</strong> (18 years), when every indicator is available: 339 models.</li>
+    <li><strong>1987–2016</strong> (30 years), for the 9 indicators that go back that far: 104 models.</li>
+  </ul>
+  <p>Full design and reasons: <a href="https://github.com/sea-scope/gmb-narw-foraging/blob/main/docs/methods.md">methods</a>.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="comparison">
+  <h2>Model comparison</h2>
+  <p>Each model is ranked by AICc: lower is better. Models in the grey band, within 2 AICc of the best, are as well supported as the best.</p>
+
+  <figure>
+    <img src="site/img/model_comparison_1999_2016.png" alt="AICc model comparison, 1999-2016">
+    <figcaption>1999–2016, all 18 indicators. ΔAICc from the best model. "Biomass x connectivity" is accumulation, the <em>Calanus</em> biomass delivered from a source. Blue: models containing Western Scotian Shelf or Browns Bank connectivity. Models within 2 AICc of the best are shown, with the single-indicator models for reference.</figcaption>
+  </figure>
+  <figure>
+    <img src="site/img/model_comparison_1987_2016.png" alt="AICc model comparison, 1987-2016">
+    <figcaption>1987–2016, the 9 indicators available from 1987. Blue: models containing Western Scotian Shelf or Browns Bank connectivity. Models within 2 AICc of the best are shown, with the single-indicator models for reference.</figcaption>
+  </figure>
+
+  <div class="key">
+    <ul>
+      <li><strong>1999–2016:</strong> <em>Calanus</em> accumulation from the Western Scotian Shelf (biomass × connectivity) is the best model. Western Scotian Shelf connectivity alone is 2.2 AICc behind. The model with no predictors is 4.8 behind.</li>
+      <li><strong>1987–2016:</strong> Browns Bank connectivity is the best model. Western Scotian Shelf connectivity is 1.7 behind, and the two are correlated (Spearman 0.72), so the source cannot be separated. SST appears only alongside connectivity and does not improve on it. The model with no predictors is 5.2 behind.</li>
+      <li><strong>Not selected:</strong> <em>Calanus</em> biomass on its own (upstream or in GMB), chlorophyll and the CPR series on their own.</li>
+      <li>Retention and the CPR energy accumulation also appear near the top, but with curves that rise and then fall and do not hold up to diagnostics (see <a href="#interpretation">Interpretation</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="supply">
+  <h2>Right whale use tracks spring surface supply from the Scotian Shelf</h2>
+  <p>In years when more of the surface water reaching GMB in spring came from the Western Scotian Shelf or Browns Bank, whales used the basin more that summer.</p>
+
+  <figure>
+    <img src="site/img/whale_use_connectivity.png" alt="SPUE and Western Scotian Shelf and Browns Bank connectivity through time and against each other">
+    <figcaption>Left: SPUE and surface connectivity from the Western Scotian Shelf and Browns Bank, by year. Right: SPUE against each, with the fitted model and 95% interval. Blue: 1987–2016 (GoM3, fitted). Orange: 2017–2020 (GoM4, not fitted). Grey band: 2008–2012, the Gulf of Maine regime shift.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Over 1987–2016, SPUE was about 4 times higher at the highest Western Scotian Shelf connectivity than at the lowest (95% interval 1.5–11), and 3.3 times for Browns Bank (1.5–7.0). Both relationships are straight lines on the log scale.</li>
+    <li>Over 1999–2016 the same comparison for Western Scotian Shelf connectivity gives 6.4 times (1.8–23).</li>
+  </ul>
+
+  <figure>
+    <img src="site/img/whale_use_wss_accumulation.png" alt="SPUE and Calanus biomass delivered from the Western Scotian Shelf">
+    <figcaption>Left: SPUE and <em>Calanus</em> accumulation from the Western Scotian Shelf (biomass × connectivity), 1999–2020. Right: SPUE against accumulation, with the fitted curve and 95% interval.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Whale use rises steeply as delivered <em>Calanus</em> increases from low levels, then levels off. That is the shape expected if whales need prey above some level for feeding to be worthwhile, and are limited by something else once there is enough. There is no threshold inside the observed range: SPUE rises from the lowest value.</li>
+    <li>From the lowest to the highest accumulation year, SPUE changes about 10-fold.</li>
+    <li>The rise is carried by three poor years: 2012, 2013 and 2015. It survives removing any one of them, but not all three.</li>
+  </ul>
+
+  <h3>2017–2020</h3>
+  <p>From 2017 to 2020, connectivity and accumulation were within their normal range. The fitted models predict mean SPUE of about 210–370; the observed mean was close to zero. At the same supply, whale use after 2016 was about a tenth of its earlier level. None of these indicators explains the absence.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="interpretation">
+  <h2>Connectivity: mechanism or index of ocean change?</h2>
+
+  <h3>What the other indicators show</h3>
+  <ul>
+    <li><strong>Retention</strong> is not supported at the annual scale. The years when the basin held particles best, 2012 and 2013, had almost no whales, but they were also the two years with the lowest supply, so the two cannot be separated. Within a season, in 2-week bins, whale use is somewhat higher when retention is higher; the effect is weak with all years and clearer without 2012 and 2013. A positive role for retention is plausible but not shown.</li>
+    <li><strong>Temperature</strong> is not a driver. Warmer years had fewer whales only because temperature rose over the same decades that whale use fell; once the trend is allowed for, SST explains nothing.</li>
+    <li><strong>Prey biomass alone</strong>, upstream or in GMB, and the CPR series show no year-to-year relationship with whale use. Biomass matters only once multiplied by transport.</li>
+  </ul>
+
+  <h3>How we read this</h3>
+  <ul>
+    <li><strong>Connectivity may stand for more than prey delivery.</strong> If it reflected the supply and aggregation mechanism it was built to measure, retention should matter too. Instead it may index a broader oceanographic change: the share of water entering GMB that is of Scotian Shelf origin. That water carries <em>Calanus</em>, and also its own temperature, stratification and community.</li>
+    <li><strong>The regime shift is a confound we cannot remove.</strong> Temperature, circulation, plankton and whale distribution all changed around 2008–2012. With one basin and a few decades, a variable that shifted then cannot be told apart from the others.</li>
+    <li><strong>The relationships may not be stationary.</strong> After 2016 the basin is nearly empty at supply levels that used to support hundreds of sightings. Something outside these measures has changed: better feeding elsewhere, a change in where the population goes, or a change in the prey field that these indicators miss.</li>
+    <li><strong>The nulls are limits of detection.</strong> With 18 to 30 years, an effect has to be large to be seen.</li>
+  </ul>
+
+  <div class="key">
+    <p>With the observations available, statistical models are reaching their limits for explaining and predicting this foraging behaviour. The datasets, connectivity included, remain useful indicators of ecosystem change.</p>
+  </div>
+
+  <h3>What would help</h3>
+  <ul>
+    <li><strong>Prey measured in the basin:</strong> <em>Calanus</em> at depth in GMB across good and poor years.</li>
+    <li><strong>A second basin or a longer record,</strong> to separate supply from the other changes of 2010–2013.</li>
+    <li><strong>Where the whales went</strong> after 2016.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="more">
+  <h2>Code and documents</h2>
+  <p>The analysis code, inputs and figures are in the repository <a href="https://github.com/sea-scope/gmb-narw-foraging">sea-scope/gmb-narw-foraging</a>.</p>
+  <ul>
+    <li><a href="https://github.com/sea-scope/gmb-narw-foraging/blob/main/docs/findings.md">Findings</a>: a plain-language reading of the results.</li>
+    <li><a href="https://github.com/sea-scope/gmb-narw-foraging/blob/main/docs/methods.md">Methods</a>: data, indicators, models and the reason for each choice.</li>
+    <li><a href="https://github.com/sea-scope/gmb-narw-foraging/blob/main/docs/results.md">Results</a>: every statistical result, step by step.</li>
+    <li><a href="https://github.com/sea-scope/gmb-narw-foraging/tree/main/plots/narw">All figures</a> from the analysis pipeline.</li>
+  </ul>
+  <p>Related: <a href="https://github.com/sea-scope/gom-particle-tracking">particle tracking</a> and <a href="https://github.com/sea-scope/gom-plankton-data-products">plankton data products</a>.</p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Data.</strong> Right whale SPUE is computed from North Atlantic Right Whale Consortium survey data, by D. Pendleton (NOAA Northeast Fisheries Science Center). The SPUE data are not shared here; figures are shared with the Consortium's permission.</p>
+    <p><strong>Funding.</strong> NOAA Cooperative Institute for the North Atlantic Region (CINAR), award NA24OARX432C008.</p>
+    <p>Right whale illustration: NOAA Fisheries. <em>Calanus</em> photo: C. Thompson.</p>
+    <p><a href="https://sea-scope.github.io">sea-scope</a> · Cameron Thompson, <a href="https://neracoos.org">NERACOOS</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

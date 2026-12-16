@@ -11,7 +11,7 @@ Does year-to-year variation in North Atlantic right whale use of Grand Manan Bas
 
 ## Response
 
-Right whale sightings per unit effort (SPUE), Aug 1 – Sep 30, inside the GMB 150 m isobath polygon, 1987–2020: one value per year, effort-weighted over the window (total sightings / total effort). Computed by D. Pendleton (New England Aquarium) from North Atlantic Right Whale Consortium survey data.
+Right whale sightings per unit effort (SPUE), Aug 1 – Sep 30, inside the GMB 150 m isobath polygon, 1987–2020: one value per year, effort-weighted over the window (total sightings / total effort). Computed by D. Pendleton (NOAA Northeast Fisheries Science Center) from North Atlantic Right Whale Consortium survey data.
 
 - **Why Aug–Sep:** it is the foraging window. Survey effort outside it is sparse and collinear with year (July and October were surveyed in about a third of the years).
 - **Why the 150 m polygon:** every other GMB term (connectivity, SST, biomass, retention) uses the same polygon.
@@ -35,7 +35,7 @@ WSS = Western Scotian Shelf, JB = Jordan Basin, Browns = Browns Bank.
 
 ### Connectivity and supply
 
-Particles are seeded inside GMB on each release day and tracked backward (FISCM on FVCOM). Connectivity is the fraction of those particles that were in a source region a set number of days earlier (the drift duration).
+Particles are seeded inside GMB on each release day and tracked backward (FISCM on FVCOM). Connectivity is the fraction of those particles that were in a source region a set number of days earlier (the drift duration). Each source uses its prime drift duration: the one with the greatest connectivity to GMB.
 
 | Source | Layer | Release days at GMB | Drift duration | Source dates |
 |---|---|---|---|---|

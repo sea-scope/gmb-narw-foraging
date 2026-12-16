@@ -3,7 +3,7 @@
 ## The response: right whale sightings per unit effort (SPUE) at Grand Manan
 ## Basin, one value per year.
 ##
-## Source: annual SPUE files computed by D. Pendleton (New England Aquarium)
+## Source: annual SPUE files computed by D. Pendleton (NOAA Northeast Fisheries Science Center)
 ## from North Atlantic Right Whale Consortium survey data. Each value is
 ## effort-weighted over the whole window (total sightings / total effort).
 ## 0 = effort but no whales (a real zero). Four versions -- two windows x two
